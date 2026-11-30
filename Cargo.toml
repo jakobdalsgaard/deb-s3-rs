@@ -1,0 +1,53 @@
+[package]
+name = "deb-s3"
+version = "0.1.0"
+edition = "2024"
+description = "Manage Debian APT repositories on S3"
+license = "MIT"
+
+[[bin]]
+name = "deb-s3"
+path = "src/main.rs"
+
+[dependencies]
+# CLI
+clap = { version = "4", features = ["derive", "env"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# AWS S3
+aws-sdk-s3 = "1"
+aws-config = { version = "1", features = ["behavior-version-latest"] }
+aws-types = "1"
+aws-credential-types = "1"
+
+# .deb parsing
+ar = "0.9"
+tar = "0.4"
+flate2 = "1"
+xz2 = "0.1"
+zstd = "0.14"
+
+# Hashing
+md-5 = "0.11"
+sha1 = "0.11"
+sha2 = "0.11"
+digest = "0.11"
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+# Date/time
+chrono = "0.4"
+
+# Misc
+hex = "0.4"
+uuid = { version = "1", features = ["v4"] }
+
+[package.metadata.deb]
+maintainer = "Jakob Dalsgaard, jakob@dalsgaard.net"
+section = "admin"
+priority = "optional"
+assets = [["target/release/deb-s3", "usr/bin/", "755"]]
